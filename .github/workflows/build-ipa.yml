@@ -29,7 +29,7 @@ jobs:
       - name: Verify and package IPA
         run: |
           app="$RUNNER_TEMP/LastHavensBuild/Build/Products/Release-iphoneos/LastHavens.app"
-          /usr/bin/lipo -verify_arch arm64 "$app/LastHavens"
+          /usr/bin/lipo "$app/LastHavens" -verify_arch arm64
           test "$(/usr/libexec/PlistBuddy -c 'Print :LSSupportsGameMode' "$app/Info.plist")" = true
           test "$(/usr/libexec/PlistBuddy -c 'Print :GCSupportsGameMode' "$app/Info.plist")" = true
           mkdir -p dist "$RUNNER_TEMP/LastHavensIPA/Payload"
