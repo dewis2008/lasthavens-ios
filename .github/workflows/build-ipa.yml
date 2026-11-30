@@ -32,6 +32,8 @@ jobs:
           /usr/bin/lipo "$app/LastHavens" -verify_arch arm64
           test "$(/usr/libexec/PlistBuddy -c 'Print :LSSupportsGameMode' "$app/Info.plist")" = true
           test "$(/usr/libexec/PlistBuddy -c 'Print :GCSupportsGameMode' "$app/Info.plist")" = true
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIcons:CFBundlePrimaryIcon:CFBundleIconName' "$app/Info.plist")" = AppIcon
+          test -s "$app/Assets.car"
           mkdir -p dist "$RUNNER_TEMP/LastHavensIPA/Payload"
           ditto "$app" "$RUNNER_TEMP/LastHavensIPA/Payload/LastHavens.app"
           ditto -c -k --keepParent "$RUNNER_TEMP/LastHavensIPA/Payload" "$GITHUB_WORKSPACE/dist/LastHavens.ipa"
